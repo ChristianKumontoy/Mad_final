@@ -13,8 +13,8 @@ class SeatSelectionScreen extends ConsumerWidget {
     // Pantau perubahan data kursi yang dipilih
     final selectedSeats = ref.watch(seatProvider);
 
-    final int rows = 8;
-    final int cols = 8;
+    const int rows = 8;
+    const int cols = 8;
 
     // Simulasi kursi yang sudah dibeli orang lain dari database/API
     final List<String> soldSeats = ['C4', 'C5', 'F6'];
@@ -68,9 +68,9 @@ class SeatSelectionScreen extends ConsumerWidget {
 
                   // Penentuan warna kursi berdasarkan state
                   Color seatColor = Colors.grey[300]!; // Tersedia
-                  if (isSold)
+                  if (isSold) {
                     seatColor = Colors.red[300]!; // Terjual
-                  else if (isSelected)
+                  } else if (isSelected)
                     seatColor = const Color(0xFF3C3489); // Dipilih
 
                   return GestureDetector(

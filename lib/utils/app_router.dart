@@ -6,7 +6,7 @@ import '../screens/payment_screen.dart';
 import '../screens/ticket_screen.dart';
 import '../screens/history_screen.dart';
 import '../screens/notifications_screen.dart';
-// Import all_movies_screen sudah dihapus dari sini
+import '../models/ticket_model.dart'; // Tambahkan ini
 
 final goRouter = GoRouter(
   initialLocation: '/home',
@@ -19,7 +19,6 @@ final goRouter = GoRouter(
       path: '/notifications',
       builder: (context, state) => const NotificationsScreen(),
     ),
-    // Blok GoRoute untuk '/all-movies' sudah dihapus dari sini
     GoRoute(
       path: '/history',
       builder: (context, state) => const HistoryScreen(),
@@ -41,7 +40,10 @@ final goRouter = GoRouter(
     ),
     GoRoute(
       path: '/ticket',
-      builder: (context, state) => const TicketScreen(),
+      builder: (context, state) {
+        final ticket = state.extra as Ticket?;
+        return TicketScreen(ticket: ticket);
+      },
     ),
   ],
 );

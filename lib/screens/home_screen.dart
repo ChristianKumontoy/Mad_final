@@ -15,10 +15,8 @@ class HomeScreen extends ConsumerWidget {
     // 1. Pantau teks pencarian yang diketik user
     final searchQuery = ref.watch(searchQueryProvider).toLowerCase();
 
-    // 2. Filter daftar film berdasarkan teks pencarian
-    final filteredMovies = dummyMovies.where((movie) {
-      return movie.title.toLowerCase().contains(searchQuery);
-    }).toList();
+    // 2. Ambil list movies dari supabase
+    final moviesAsyncValue = ref.watch(moviesProvider);
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -97,34 +95,45 @@ class HomeScreen extends ConsumerWidget {
               ),
               SizedBox(height: 16.h),
 
-              // Daftar Film (Menggunakan filteredMovies, bukan dummyMovies)
+              // Daftar Film (Menggunakan moviesAsyncValue)
               SizedBox(
                 height: 260.h,
-                child: filteredMovies.isEmpty
-                    ? Center(
+                child: moviesAsyncValue.when(
+                  data: (movies) {
+                    final filteredMovies = movies.where((movie) {
+                      return movie.title.toLowerCase().contains(searchQuery);
+                    }).toList();
+
+                    if (filteredMovies.isEmpty) {
+                      return Center(
                         child: Text(
                           'Film tidak ditemukan 😔',
                           style: TextStyle(color: Colors.grey, fontSize: 14.sp),
                         ),
-                      )
-                    : ListView.builder(
-                        scrollDirection: Axis.horizontal,
-                        itemCount: filteredMovies.length,
-                        itemBuilder: (context, index) {
-                          final movie = filteredMovies[index];
-                          return MovieCard(
-                            movie: movie,
-                            onTap: () {
-                              // Reset pencarian saat masuk ke detail (opsional biar rapi)
-                              ref.read(searchQueryProvider.notifier).state = '';
-                              // Simpan data film untuk halaman detail
-                              ref.read(selectedMovieProvider.notifier).state =
-                                  movie;
-                              context.push('/detail/${movie.id}');
-                            },
-                          );
-                        },
-                      ),
+                      );
+                    }
+
+                    return ListView.builder(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: filteredMovies.length,
+                      itemBuilder: (context, index) {
+                        final movie = filteredMovies[index];
+                        return MovieCard(
+                          movie: movie,
+                          onTap: () {
+                            ref.read(searchQueryProvider.notifier).state = '';
+                            ref.read(selectedMovieProvider.notifier).state = movie;
+                            context.push('/detail/${movie.id}');
+                          },
+                        );
+                      },
+                    );
+                  },
+                  loading: () => const Center(child: CircularProgressIndicator()),
+                  error: (error, stack) => Center(
+                    child: Text('Gagal memuat film: $error'),
+                  ),
+                ),
               ),
             ],
           ),

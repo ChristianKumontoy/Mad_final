@@ -13,10 +13,18 @@ class MovieDetailScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final movie = dummyMovies.firstWhere(
+    final selectedMovie = ref.watch(selectedMovieProvider);
+    final moviesAsync = ref.watch(moviesProvider);
+
+    final movie = selectedMovie ?? moviesAsync.value?.firstWhere(
       (m) => m.id == movieId,
-      orElse: () => dummyMovies.first,
     );
+
+    if (movie == null) {
+      return const Scaffold(
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
 
     return Scaffold(
       body: CustomScrollView(

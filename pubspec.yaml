@@ -49,6 +49,8 @@ dependencies:
   json_annotation: ^4.9.0
 
   cupertino_icons: ^1.0.6
+  supabase_flutter: ^2.12.4
+  flutter_dotenv: ^6.0.1
 
 dev_dependencies:
   flutter_test:
@@ -65,8 +67,8 @@ dev_dependencies:
   
 flutter:
   uses-material-design: true
-  
-  # Bagian assets biarkan saja di-comment jika foldernya belum ada
+  assets:
+    - .env
   # assets:
   #   - assets/images/
 # Untuk sementara di-comment dulu sampai foldernya benar-benar ada

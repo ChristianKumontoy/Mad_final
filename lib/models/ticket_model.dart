@@ -24,25 +24,25 @@ class Ticket {
   Map<String, dynamic> toMap() {
     return {
       'id': id,
-      'movieTitle': movieTitle,
-      'theaterName': theaterName,
-      'dateTime': dateTime.toIso8601String(), 
+      'movie_title': movieTitle,
+      'theater_name': theaterName,
+      'date_time': dateTime.toIso8601String(), 
       'seats': seats,
-      'totalPrice': totalPrice,
-      'qrCodeData': qrCodeData,
+      'total_price': totalPrice,
+      'qr_code_data': qrCodeData,
     };
   }
 
   // Mengubah Map kembali menjadi Object Ticket
   factory Ticket.fromMap(Map<String, dynamic> map) {
     return Ticket(
-      id: map['id'] ?? '',
-      movieTitle: map['movieTitle'] ?? '',
-      theaterName: map['theaterName'] ?? '',
-      dateTime: DateTime.parse(map['dateTime']),
+      id: map['id']?.toString() ?? '',
+      movieTitle: map['movie_title'] ?? map['movieTitle'] ?? '',
+      theaterName: map['theater_name'] ?? map['theaterName'] ?? '',
+      dateTime: DateTime.parse(map['date_time'] ?? map['dateTime']),
       seats: List<String>.from(map['seats'] ?? []),
-      totalPrice: map['totalPrice']?.toInt() ?? 0,
-      qrCodeData: map['qrCodeData'] ?? '',
+      totalPrice: (map['total_price'] ?? map['totalPrice'])?.toInt() ?? 0,
+      qrCodeData: map['qr_code_data'] ?? map['qrCodeData'] ?? '',
     );
   }
 
