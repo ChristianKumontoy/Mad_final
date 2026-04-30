@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import '../providers/seat_provider.dart';
+import '../providers/ticket_provider.dart';
+import '../providers/movie_provider.dart';
 
 class SeatSelectionScreen extends ConsumerWidget {
   const SeatSelectionScreen({super.key});
@@ -12,19 +14,31 @@ class SeatSelectionScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // Pantau perubahan data kursi yang dipilih
     final selectedSeats = ref.watch(seatProvider);
+    final selectedMovie = ref.watch(selectedMovieProvider);
+    final historyTickets = ref.watch(ticketProvider);
+    final selectedShowtime = ref.watch(selectedShowtimeProvider);
 
     const int rows = 8;
     const int cols = 8;
 
-    // Simulasi kursi yang sudah dibeli orang lain dari database/API
-    final List<String> soldSeats = ['C4', 'C5', 'F6'];
+    // Ambil kursi yang sudah dibeli dari riwayat tiket untuk film ini & jadwal ini
+    final List<String> bookedSeatsForMovie = historyTickets
+        .where((ticket) => 
+            ticket.movieTitle == selectedMovie?.title &&
+            (selectedShowtime == null || ticket.dateTime.isAtSameMomentAs(selectedShowtime)))
+        .expand((ticket) => ticket.seats)
+        .toList();
+
+    // Simulasi kursi yang sudah dibeli orang lain + kursi yang sudah kita beli
+    final List<String> soldSeats = ['C4', 'C5', 'F6', ...bookedSeatsForMovie];
 
     return Scaffold(
+      backgroundColor: const Color(0xFF121212),
       appBar: AppBar(
-        title: const Text('Pilih Kursi', style: TextStyle(color: Colors.black)),
-        backgroundColor: Colors.white,
+        title: const Text('Pilih Kursi', style: TextStyle(color: Colors.white)),
+        backgroundColor: const Color(0xFF1E1E1E),
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.black),
+        iconTheme: const IconThemeData(color: Colors.white),
       ),
       body: Padding(
         padding: EdgeInsets.all(16.w),
@@ -45,7 +59,7 @@ class SeatSelectionScreen extends ConsumerWidget {
               alignment: Alignment.topCenter,
               child: Text('LAYAR',
                   style:
-                      TextStyle(fontWeight: FontWeight.bold, fontSize: 12.sp)),
+                      TextStyle(fontWeight: FontWeight.bold, fontSize: 12.sp, color: Colors.white)),
             ),
 
             // Grid Kursi
@@ -67,11 +81,11 @@ class SeatSelectionScreen extends ConsumerWidget {
                   bool isSelected = selectedSeats.contains(seatId);
 
                   // Penentuan warna kursi berdasarkan state
-                  Color seatColor = Colors.grey[300]!; // Tersedia
+                  Color seatColor = const Color(0xFF2C2C2C); // Tersedia
                   if (isSold) {
-                    seatColor = Colors.red[300]!; // Terjual
+                    seatColor = Colors.red[900]!; // Terjual
                   } else if (isSelected)
-                    seatColor = const Color(0xFF3C3489); // Dipilih
+                    seatColor = const Color(0xFF47A8F5); // Dipilih
 
                   return GestureDetector(
                     onTap: () {
@@ -90,7 +104,7 @@ class SeatSelectionScreen extends ConsumerWidget {
                         seatId,
                         style: TextStyle(
                           fontSize: 10.sp,
-                          color: isSelected ? Colors.white : Colors.black54,
+                          color: isSelected || isSold ? Colors.white : Colors.grey[400],
                         ),
                       ),
                     ),
@@ -103,9 +117,9 @@ class SeatSelectionScreen extends ConsumerWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                _buildLegendItem(Colors.grey[300]!, 'Tersedia'),
-                _buildLegendItem(const Color(0xFF3C3489), 'Dipilih'),
-                _buildLegendItem(Colors.red[300]!, 'Terjual'),
+                _buildLegendItem(const Color(0xFF2C2C2C), 'Tersedia'),
+                _buildLegendItem(const Color(0xFF47A8F5), 'Dipilih'),
+                _buildLegendItem(Colors.red[900]!, 'Terjual'),
               ],
             ),
             SizedBox(height: 20.h),
@@ -116,7 +130,7 @@ class SeatSelectionScreen extends ConsumerWidget {
               height: 50.h,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF633806),
+                  backgroundColor: const Color(0xFF47A8F5),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12.r)),
                 ),
@@ -151,7 +165,7 @@ class SeatSelectionScreen extends ConsumerWidget {
             decoration: BoxDecoration(
                 color: color, borderRadius: BorderRadius.circular(4.r))),
         SizedBox(width: 8.w),
-        Text(label, style: TextStyle(fontSize: 12.sp)),
+        Text(label, style: TextStyle(fontSize: 12.sp, color: Colors.white)),
       ],
     );
   }

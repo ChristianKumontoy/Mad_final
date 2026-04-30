@@ -14,12 +14,13 @@ class HistoryScreen extends ConsumerWidget {
     final historyTickets = ref.watch(ticketProvider);
 
     return Scaffold(
+      backgroundColor: const Color(0xFF121212),
       appBar: AppBar(
         title: const Text('Riwayat Pesanan',
-            style: TextStyle(color: Colors.black)),
-        backgroundColor: Colors.white,
+            style: TextStyle(color: Colors.white)),
+        backgroundColor: const Color(0xFF1E1E1E),
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.black),
+        iconTheme: const IconThemeData(color: Colors.white),
         actions: [
           // Tombol Hapus Semua hanya muncul jika riwayat tidak kosong
           if (historyTickets.isNotEmpty)
@@ -103,6 +104,7 @@ class HistoryScreen extends ConsumerWidget {
                     );
                   },
                   child: Card(
+                    color: const Color(0xFF1E1E1E),
                     margin: EdgeInsets.only(bottom: 16.h),
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12.r)),
@@ -146,7 +148,7 @@ class HistoryScreen extends ConsumerWidget {
                             '${ticket.seats.length} Tiket',
                             style: TextStyle(
                                 fontWeight: FontWeight.bold,
-                                color: Colors.blue[900]),
+                                color: const Color(0xFF47A8F5)),
                           ),
                           Text(
                             ticket.seats.join(', '),

@@ -13,12 +13,12 @@ class NotificationsScreen extends ConsumerWidget {
     final notifications = ref.watch(notificationProvider);
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: const Color(0xFF121212),
       appBar: AppBar(
-        title: const Text('Notifikasi', style: TextStyle(color: Colors.black)),
-        backgroundColor: Colors.white,
+        title: const Text('Notifikasi', style: TextStyle(color: Colors.white)),
+        backgroundColor: const Color(0xFF1E1E1E),
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.black),
+        iconTheme: const IconThemeData(color: Colors.white),
       ),
       body: notifications.isEmpty 
         ? const Center(child: Text('Belum ada notifikasi'))
@@ -48,11 +48,12 @@ class NotificationsScreen extends ConsumerWidget {
     required Color iconColor,
   }) {
     return Card(
+      color: const Color(0xFF1E1E1E),
       margin: EdgeInsets.only(bottom: 12.h),
       elevation: 1,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12.r),
-        side: BorderSide(color: Colors.grey.shade200),
+        side: const BorderSide(color: Colors.transparent),
       ),
       child: Padding(
         padding: EdgeInsets.all(12.w),
@@ -76,7 +77,7 @@ class NotificationsScreen extends ConsumerWidget {
                   SizedBox(height: 4.h),
                   Text(
                     message,
-                    style: TextStyle(fontSize: 12.sp, color: Colors.grey[700]),
+                    style: TextStyle(fontSize: 12.sp, color: Colors.grey[400]),
                   ),
                   SizedBox(height: 8.h),
                   Text(

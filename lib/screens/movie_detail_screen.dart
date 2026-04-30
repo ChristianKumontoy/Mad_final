@@ -27,6 +27,7 @@ class MovieDetailScreen extends ConsumerWidget {
     }
 
     return Scaffold(
+      backgroundColor: const Color(0xFF121212),
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
@@ -60,7 +61,7 @@ class MovieDetailScreen extends ConsumerWidget {
                       SizedBox(width: 4.w),
                       Text(
                         '${movie.rating} • ${movie.durationMinutes} Menit',
-                        style: TextStyle(fontSize: 14.sp, color: Colors.grey[700]),
+                        style: TextStyle(fontSize: 14.sp, color: Colors.grey[400]),
                       ),
                     ],
                   ),
@@ -81,7 +82,7 @@ class MovieDetailScreen extends ConsumerWidget {
                   SizedBox(height: 8.h),
                   Text(
                     movie.synopsis,
-                    style: TextStyle(fontSize: 14.sp, height: 1.5, color: Colors.grey[800]),
+                    style: TextStyle(fontSize: 14.sp, height: 1.5, color: Colors.grey[400]),
                   ),
                   SizedBox(height: 100.h),
                 ],
@@ -93,8 +94,8 @@ class MovieDetailScreen extends ConsumerWidget {
       bottomSheet: Container(
         padding: EdgeInsets.all(16.w),
         decoration: const BoxDecoration(
-          color: Colors.white,
-          boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 10)],
+          color: Color(0xFF1E1E1E),
+          boxShadow: [BoxShadow(color: Colors.black45, blurRadius: 10)],
         ),
         child: SizedBox(
           width: double.infinity,
@@ -109,10 +110,10 @@ class MovieDetailScreen extends ConsumerWidget {
             onPressed: () {
               // SIMPAN DATA FILM KE PROVIDER SAAT TOMBOL DIKLIK
               ref.read(selectedMovieProvider.notifier).state = movie;
-              context.push('/seat');
+              context.push('/showtime');
             },
             child: Text(
-              'Pilih Kursi & Jadwal',
+              'Pilih Jadwal Tayang',
               style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold, color: Colors.white),
             ),
           ),

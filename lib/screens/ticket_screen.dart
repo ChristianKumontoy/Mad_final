@@ -43,13 +43,13 @@ class TicketScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F5F5),
+      backgroundColor: const Color(0xFF121212),
       appBar: AppBar(
-        title: const Text('E-Tiket Saya', style: TextStyle(color: Colors.black)),
+        title: const Text('E-Tiket Saya', style: TextStyle(color: Colors.white)),
         centerTitle: true,
-        backgroundColor: Colors.white,
+        backgroundColor: const Color(0xFF1E1E1E),
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.black),
+        iconTheme: const IconThemeData(color: Colors.white),
         leading: IconButton(
           icon: const Icon(Icons.close),
           onPressed: () {
@@ -73,26 +73,27 @@ class TicketScreen extends ConsumerWidget {
                 margin: EdgeInsets.only(top: 40.h, bottom: 20.h),
                 padding: EdgeInsets.all(24.w),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: const Color(0xFF1E1E1E),
                   borderRadius: BorderRadius.circular(20.r),
-                  boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 10)],
+                  boxShadow: const [BoxShadow(color: Colors.black45, blurRadius: 10)],
                 ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
                       movieTitle, 
-                      style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold),
+                      style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold, color: Colors.white),
                       textAlign: TextAlign.center,
                     ),
                     SizedBox(height: 8.h),
-                    Text(theaterName, style: const TextStyle(color: Colors.grey)),
+                    Text(theaterName, style: TextStyle(color: Colors.grey[400])),
                     SizedBox(height: 20.h),
                     
                     QrImageView(
                       data: qrData,
                       version: QrVersions.auto,
                       size: 200.w,
+                      backgroundColor: Colors.white,
                     ),
                     
                     SizedBox(height: 20.h),
@@ -112,13 +113,13 @@ class TicketScreen extends ConsumerWidget {
                     Container(
                       padding: EdgeInsets.all(12.w),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFAECE7),
+                        color: const Color(0xFF2C2C2C),
                         borderRadius: BorderRadius.circular(8.r),
                       ),
                       child: Text(
                         'Tunjukkan QR Code ini ke petugas bioskop',
                         textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 11.sp, color: const Color(0xFF712B13)),
+                        style: TextStyle(fontSize: 11.sp, color: Colors.orange[200]),
                       ),
                     ),
                   ],
@@ -130,7 +131,7 @@ class TicketScreen extends ConsumerWidget {
                   height: 50.h,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF0C447C),
+                      backgroundColor: const Color(0xFF47A8F5),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12.r),
                       ),
@@ -160,9 +161,9 @@ class TicketScreen extends ConsumerWidget {
   Widget _buildInfoColumn(String label, String value) {
     return Column(
       children: [
-        Text(label, style: TextStyle(fontSize: 12.sp, color: Colors.grey)),
+        Text(label, style: TextStyle(fontSize: 12.sp, color: Colors.grey[400])),
         SizedBox(height: 4.h),
-        Text(value, style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.bold)),
+        Text(value, style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.bold, color: Colors.white)),
       ],
     );
   }

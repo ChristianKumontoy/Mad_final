@@ -20,43 +20,60 @@ class MovieCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(12.r),
-              child: CachedNetworkImage(
-                imageUrl: movie.posterUrl,
-                height: 200.h,
-                width: 140.w,
-                fit: BoxFit.cover,
-                placeholder: (context, url) => Container(
-                  color: Colors.grey[300],
-                  child: const Center(child: CircularProgressIndicator()),
-                ),
-                errorWidget: (context, url, error) => Container(
-                  color: Colors.grey[300],
-                  child: const Icon(Icons.error),
+            Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16.r),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.1),
+                    blurRadius: 8,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(16.r),
+                child: CachedNetworkImage(
+                  imageUrl: movie.posterUrl,
+                  height: 200.h,
+                  width: 140.w,
+                  fit: BoxFit.cover,
+                  placeholder: (context, url) => Container(
+                    color: Colors.grey[200],
+                    child: const Center(child: CircularProgressIndicator()),
+                  ),
+                  errorWidget: (context, url, error) => Container(
+                    color: Colors.grey[200],
+                    child: const Icon(Icons.error, color: Colors.grey),
+                  ),
                 ),
               ),
             ),
-            SizedBox(height: 8.h),
-            Flexible( // Tambahkan Flexible di sini
+            SizedBox(height: 12.h),
+            Flexible(
               child: Text(
                 movie.title,
                 style: TextStyle(
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.bold,
+                  fontSize: 15.sp,
+                  fontWeight: FontWeight.w800,
+                  color: Colors.white,
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
             ),
-            SizedBox(height: 4.h),
+            SizedBox(height: 6.h),
             Row(
               children: [
-                Icon(Icons.star, color: Colors.amber, size: 14.sp),
+                Icon(Icons.star_rounded, color: const Color(0xFFFFC107), size: 18.sp),
                 SizedBox(width: 4.w),
                 Text(
                   movie.rating.toString(),
-                  style: TextStyle(fontSize: 12.sp, color: Colors.grey[600]),
+                  style: TextStyle(
+                    fontSize: 13.sp, 
+                    fontWeight: FontWeight.bold,
+                    color: Colors.grey[400]
+                  ),
                 ),
               ],
             )

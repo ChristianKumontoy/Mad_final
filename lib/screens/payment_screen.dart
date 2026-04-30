@@ -16,18 +16,21 @@ class PaymentScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final selectedSeats = ref.watch(seatProvider);
     final selectedMovie = ref.watch(selectedMovieProvider); // Tarik data film
+    final selectedShowtime = ref.watch(selectedShowtimeProvider) ?? DateTime.now(); // Tarik jadwal
 
     // Ambil judulnya secara dinamis
     final String movieTitle = selectedMovie?.title ?? 'Film Tidak Diketahui';
+    final String showtimeStr = DateFormat('dd MMM yyyy, HH:mm').format(selectedShowtime);
     const int pricePerSeat = 50000;
     int totalPrice = selectedSeats.length * pricePerSeat;
 
     return Scaffold(
+      backgroundColor: const Color(0xFF121212),
       appBar: AppBar(
-        title: const Text('Ringkasan Order', style: TextStyle(color: Colors.black)),
-        backgroundColor: Colors.white,
+        title: const Text('Ringkasan Order', style: TextStyle(color: Colors.white)),
+        backgroundColor: const Color(0xFF1E1E1E),
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.black),
+        iconTheme: const IconThemeData(color: Colors.white),
       ),
       body: Padding(
         padding: EdgeInsets.all(20.w),
@@ -36,7 +39,7 @@ class PaymentScreen extends ConsumerWidget {
           children: [
             _buildDetailRow('Film', movieTitle), // Gunakan variabel dinamis
             _buildDetailRow('Bioskop', 'Grand Mall XXI'),
-            _buildDetailRow('Jadwal', '25 April 2026, 19:00'),
+            _buildDetailRow('Jadwal', showtimeStr),
             _buildDetailRow('Kursi', (selectedSeats.toList()..sort()).join(', ')),
             const Divider(),
             _buildDetailRow('Harga Tiket', 'Rp ${NumberFormat('#,###', 'id_ID').format(pricePerSeat)} x ${selectedSeats.length}'),
@@ -51,7 +54,7 @@ class PaymentScreen extends ConsumerWidget {
               height: 50.h,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF633806),
+                  backgroundColor: const Color(0xFF47A8F5),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
                 ),
                 onPressed: () {
@@ -59,7 +62,7 @@ class PaymentScreen extends ConsumerWidget {
                     id: 'TIX-${DateTime.now().millisecondsSinceEpoch}',
                     movieTitle: movieTitle,
                     theaterName: 'Grand Mall XXI',
-                    dateTime: DateTime.now().add(const Duration(days: 1)),
+                    dateTime: selectedShowtime,
                     seats: selectedSeats.toList()..sort(),
                     totalPrice: totalPrice + 2000,
                     qrCodeData: 'QR-${DateTime.now().millisecondsSinceEpoch}',
@@ -97,13 +100,13 @@ class PaymentScreen extends ConsumerWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: TextStyle(fontSize: 14.sp, color: Colors.grey[600])),
+          Text(label, style: TextStyle(fontSize: 14.sp, color: Colors.grey[400])),
           Text(
             value,
             style: TextStyle(
               fontSize: 14.sp,
               fontWeight: isTotal ? FontWeight.bold : FontWeight.w500,
-              color: isTotal ? Colors.blue[900] : Colors.black,
+              color: isTotal ? const Color(0xFF47A8F5) : Colors.white,
             ),
           ),
         ],

@@ -12,3 +12,6 @@ final selectedMovieProvider = StateProvider<Movie?>((ref) => null);
 
 // TAMBAHKAN BARIS INI: Provider untuk menyimpan teks pencarian
 final searchQueryProvider = StateProvider<String>((ref) => '');
+
+// Provider untuk menyimpan jam tayang yang dipilih
+final selectedShowtimeProvider = StateProvider<DateTime?>((ref) => null);

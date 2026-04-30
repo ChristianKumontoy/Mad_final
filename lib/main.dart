@@ -52,12 +52,22 @@ class MyApp extends StatelessWidget {
             return MaterialApp.router(
               title: 'Aplikasi Tiket Film',
               theme: ThemeData(
-                primarySwatch: Colors.blue,
-                scaffoldBackgroundColor: Colors.white,
+                brightness: Brightness.dark,
+                primaryColor: const Color(0xFF1C2541),
+                scaffoldBackgroundColor: const Color(0xFF121212),
                 appBarTheme: const AppBarTheme(
-                  backgroundColor: Colors.white,
+                  backgroundColor: Color(0xFF1E1E1E),
                   elevation: 0,
-                  iconTheme: IconThemeData(color: Colors.black),
+                  iconTheme: IconThemeData(color: Colors.white),
+                  titleTextStyle: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
+                ),
+                textTheme: const TextTheme(
+                  bodyLarge: TextStyle(color: Colors.white),
+                  bodyMedium: TextStyle(color: Colors.white),
+                ),
+                colorScheme: const ColorScheme.dark(
+                  primary: Color(0xFF47A8F5), // Blue accent
+                  surface: Color(0xFF1E1E1E),
                 ),
               ),
               routerConfig: goRouter,
